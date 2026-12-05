@@ -1,0 +1,205 @@
+# StudyBuddy 🧸
+
+**StudyBuddy** is a modern productivity and study companion application built for college students, with flexibility for coders, readers, freelancers, and lifelong learners. Initially designed specifically for NIT Kurukshetra students.
+
+> Notion + Forest + Duolingo + Pinterest + Spotify Focus Mode — all in one cozy, aesthetic app.
+
+## 💼 Project Introduction
+
+StudyBuddy is a full-stack productivity Progressive Web Application (PWA) designed to help students study smarter. It combines a Pomodoro focus timer, AI-powered study recommendations, goal tracking, journaling, analytics, exam monitoring, and a camera-based drowsiness detector.
+
+The application uses JWT authentication, MongoDB for data persistence, cron jobs for notifications, and a service worker for offline support and automatic updates across devices.
+
+Built with **React, Vite, Tailwind CSS, Node.js, Express, and MongoDB**, it demonstrates full-stack development, state management, REST API design, real-time notifications, PWA deployment, and computer-vision integration in the browser.
+
+## ✨ Features
+
+- 🔐 JWT Authentication (signup/login/logout)
+- 🧸 Cute animated Teddy Companion with emotional states and contextual reactions
+- ⏱️ Pomodoro / Focus Timer with fullscreen mode, synthesized ambient sounds (Rain, Forest, Lo-Fi), break cycles, and session persistence
+- 🎯 Daily / Weekly / Monthly Goals
+- 📔 Journaling with mood and productivity tracking
+- 📊 Analytics, Weekly Focus Charts, 30-Day Heatmap, and Productivity Insights
+- 🎓 Academic Updates and Exam Schedule Monitoring (NIT Kurukshetra)
+- 🤖 Smart Recommendations based on study habits, weak subjects, interests, and upcoming exams
+- 🏆 Gamification: XP, Levels, Streaks, Achievements
+- 🔔 In-App Notification System with cron-generated reminders
+- 😴 Focus Guard: camera-based drowsiness detection with sound alerts
+- 🎓 Branch/semester dropdown during signup; NIT KKR curriculum subjects auto-loaded for smarter recommendations
+- 🛡️ Admin Panel for manual data override and announcements
+- 📱 Fully Responsive Design
+
+## 🛠 Technology Stack
+
+### Frontend
+- React + Vite
+- Tailwind CSS v4
+- Framer Motion
+- Zustand
+- React Router DOM
+- Axios
+- Recharts
+- Lucide React
+
+### Backend
+- Node.js + Express
+- MongoDB + Mongoose
+- JWT + bcryptjs
+- Cheerio + Axios (scrapers)
+- node-cron
+- Socket.io
+- Winston logging
+- Jest + Supertest (testing)
+
+## 🚀 Quick Start
+
+### Prerequisites
+- Node.js 18+
+- MongoDB running locally (or MongoDB Atlas URI)
+
+### 1. Install dependencies
+
+```bash
+npm run install:all
+```
+
+### 2. Environment Setup
+
+```bash
+cd backend
+cp .env.example .env
+```
+
+Edit `.env` with your MongoDB URI and JWT secret.
+
+Return to the root directory:
+
+```bash
+cd ..
+```
+
+### 3. Run the application
+
+```bash
+npm run dev
+```
+
+- Frontend: http://localhost:5173
+- Backend: http://localhost:5000
+
+### 4. Run tests
+
+```bash
+npm test
+```
+
+### 5. Build for production
+
+```bash
+npm run build
+```
+
+## 🖥️ Desktop Application
+
+StudyBuddy can also be packaged as a cross-platform desktop application using Electron.
+
+```bash
+npm run electron:build
+```
+
+This creates a Windows installer (`release/StudyBuddy-Setup-1.1.2.exe`), macOS DMG, or Linux AppImage depending on your platform.
+
+See [DESKTOP.md](https://github.com/KhushieSharma/studybuddy/blob/main/DESKTOP.md) for details.
+
+## 🚀 Deploy to Render
+
+The application supports deployment through Render.
+
+[Deploy to Render](https://render.com/deploy?repo=https://github.com/KhushieSharma/studybuddy)
+
+After deployment:
+
+1. Create a free MongoDB Atlas cluster or use another MongoDB URI.
+2. In the Render dashboard, add the environment variable `MONGODB_URI` with your MongoDB connection string.
+3. Render auto-generates `JWT_SECRET`. You can leave it or configure your own.
+4. Once the service is live, open the Render URL on your phone and install the PWA.
+
+## 📁 Project Structure
+
+```text
+studybuddy/
+├── backend/
+│   ├── config/         # Database config
+│   ├── controllers/    # Route controllers
+│   ├── middleware/     # Auth & error middleware
+│   ├── models/         # Mongoose schemas
+│   ├── routes/         # API routes
+│   ├── services/       # Business logic, scrapers, recommendations, notifications
+│   ├── jobs/           # Cron jobs
+│   ├── tests/          # Jest tests
+│   ├── utils/          # Logger, token generator
+│   └── server.js
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/ # UI components, Teddy, notifications
+│   │   ├── pages/      # Page components
+│   │   ├── layouts/    # App layout
+│   │   ├── store/      # Zustand stores
+│   │   ├── services/   # API service layer
+│   │   ├── hooks/      # Custom React hooks
+│   │   ├── utils/      # Achievements helper
+│   │   └── App.jsx
+│   └── index.html
+│
+└── README.md
+```
+
+## 🧸 Teddy Companion
+
+A cute teddy bear (not a bunny!) with sparkles, a bow tie, and toe beans. Teddy reacts to your real activity:
+
+- Celebrates when you hit your daily focus goal
+- Gets excited when you are consistently productive
+- Motivates you when you have weak subjects or missed goals
+- Worries near upcoming exams
+- Misses you after inactivity
+
+## 🔔 Notifications
+
+The backend generates notifications for:
+
+- Upcoming exams
+- Streak reminders
+- Pending daily goals
+- Weak subject nudges
+- Study reminders after inactivity
+
+## 🛡️ Admin Panel
+
+Users with `role: 'admin'` can access `/admin` to:
+
+- Create/update exams
+- Create notices
+- Broadcast announcements to all users
+- View platform statistics
+
+## 😴 Focus Guard
+
+On the Focus page, users can enable Focus Guard. It activates the webcam, loads lightweight face-api.js models, and monitors eye activity.
+
+If the user closes their eyes for too long or looks away, it plays a wake-up sound and displays an alert. Video processing happens entirely in the browser.
+
+## 🔮 Future Enhancements
+
+- AI-powered adaptive study plans
+- Burnout prediction
+- Smart Pomodoro timing
+- Push notifications
+- GPA prediction
+- Advanced ML recommendations
+
+---
+
+Made with 💜 for students everywhere.
+
